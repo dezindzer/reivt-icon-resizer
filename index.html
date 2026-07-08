@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Perfect - PNG Resizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- JSZip for ZIP download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Pixel Perfect</h1>
+            <p>Batch resize PNGs and adjust DPI in seconds. Works completely locally.</p>
+        </header>
+
+        <main>
+            <div class="settings-panel">
+                <h2>Settings</h2>
+                <div class="form-group">
+                    <label for="widthInput">Width (px)</label>
+                    <input type="number" id="widthInput" value="32" min="1" max="4096">
+                </div>
+                <div class="form-group">
+                    <label for="heightInput">Height (px)</label>
+                    <input type="number" id="heightInput" value="32" min="1" max="4096">
+                </div>
+                <div class="form-group">
+                    <label for="dpiInput">DPI</label>
+                    <input type="number" id="dpiInput" value="96" min="1" max="1200">
+                </div>
+                <div class="form-group">
+                    <label for="fitMode">Fit Mode</label>
+                    <select id="fitMode">
+                        <option value="contain">Contain (Letterbox)</option>
+                        <option value="cover">Cover (Crop)</option>
+                        <option value="stretch">Stretch</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="exportFormat">Export Format</label>
+                    <select id="exportFormat">
+                        <option value="image/png">PNG</option>
+                        <option value="image/webp">WebP</option>
+                    </select>
+                </div>
+                
+                <button id="downloadAllBtn" class="primary-btn" disabled>
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download All (ZIP)
+                </button>
+            </div>
+
+            <div class="workspace">
+                <div class="dropzone" id="dropzone">
+                    <div class="dropzone-content">
+                        <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <h3>Drag & Drop PNGs here</h3>
+                        <p>or click to browse files</p>
+                    </div>
+                    <input type="file" id="fileInput" multiple accept="image/png, image/jpeg, image/webp">
+                </div>
+
+                <div class="gallery" id="gallery">
+                    <!-- Preview items will be appended here -->
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
